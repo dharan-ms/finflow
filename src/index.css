@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-black text-white;
+  }
+
+  .dark body {
+    background: radial-gradient(circle at 20% 10%, #22103d 0%, #090511 45%, #000000 100%);
+    color: #f5f3ff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-600;
+  }
+
+  /* Date input dark mode */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0);
+  }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  .neon-card {
+    @apply rounded-2xl border border-violet-900/70 bg-black/75 backdrop-blur-md shadow-card-dark;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.45s ease both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease both;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.25s ease both;
+  }
+}
